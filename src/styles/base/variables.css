@@ -1,0 +1,58 @@
+/* ===== BASE: variables.css ===== */
+:root {
+  /* Paleta Rick & Morty */
+  --color-portal: #00ff88;
+  --color-portal-glow: #00ffaa;
+  --color-portal-dim: #00ff8830;
+  --color-space: #020b18;
+  --color-space-mid: #041525;
+  --color-space-light: #082035;
+  --color-nebula: #0d3b5e;
+  --color-acid: #c6ff00;
+  --color-acid-dim: #c6ff0020;
+  --color-plasma: #ff6b35;
+  --color-plasma-dim: #ff6b3520;
+  --color-cosmic: #a855f7;
+  --color-cosmic-dim: #a855f720;
+  --color-text-primary: #e8f4ff;
+  --color-text-secondary: #7eb8d4;
+  --color-text-muted: #3d6b8a;
+  --color-border: #0d3b5e;
+  --color-border-bright: #1a6a9a;
+  --color-card-bg: #041525cc;
+  --color-overlay: #020b18e0;
+
+  /* Tipografía */
+  --font-display: 'Orbitron', monospace;
+  --font-body: 'Rajdhani', sans-serif;
+
+  /* Espaciado */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* Bordes */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Sombras */
+  --shadow-portal: 0 0 20px var(--color-portal), 0 0 60px var(--color-portal-dim);
+  --shadow-acid: 0 0 20px var(--color-acid), 0 0 60px var(--color-acid-dim);
+  --shadow-plasma: 0 0 20px var(--color-plasma), 0 0 60px var(--color-plasma-dim);
+  --shadow-cosmic: 0 0 20px var(--color-cosmic), 0 0 60px var(--color-cosmic-dim);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-inset: inset 0 0 30px rgba(0, 255, 136, 0.05);
+
+  /* Transiciones */
+  --transition-fast: 0.15s ease;
+  --transition-mid: 0.3s ease;
+  --transition-slow: 0.6s ease;
+  --transition-spring: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}

@@ -1,0 +1,64 @@
+/* ===== ATOM: Input.css ===== */
+.input-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  width: 100%;
+}
+
+.input-label {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.input {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-space-mid);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  transition: all var(--transition-mid);
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.input:focus {
+  border-color: var(--color-portal);
+  box-shadow: 0 0 0 3px var(--color-portal-dim), var(--shadow-portal);
+}
+
+.input--error {
+  border-color: var(--color-plasma);
+  box-shadow: 0 0 0 3px var(--color-plasma-dim);
+}
+
+.input-error-msg {
+  font-size: 0.75rem;
+  color: var(--color-plasma);
+  font-family: var(--font-body);
+}
+
+.input-icon {
+  position: absolute;
+  right: var(--space-md);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+  font-size: 1.1rem;
+}
+
+.input--with-icon {
+  padding-right: 2.8rem;
+}

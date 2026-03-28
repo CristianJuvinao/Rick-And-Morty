@@ -1,0 +1,125 @@
+/* ===== MOLECULE: CharacterCard.css ===== */
+.character-card {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition: all var(--transition-spring);
+  backdrop-filter: blur(12px);
+  animation: slideIn 0.4s ease both;
+}
+
+.character-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 50%,
+    var(--color-space) 100%
+  );
+  pointer-events: none;
+}
+
+.character-card:hover {
+  border-color: var(--color-portal);
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: var(--shadow-portal), 0 20px 40px rgba(0,0,0,0.6);
+  z-index: 2;
+}
+
+.character-card__image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.character-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.character-card:hover .character-card__image {
+  transform: scale(1.1);
+}
+
+.character-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    var(--color-space) 0%,
+    rgba(2,11,24,0.5) 50%,
+    transparent 100%
+  );
+  z-index: 1;
+}
+
+.character-card__status {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  z-index: 2;
+}
+
+.character-card__number {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  z-index: 2;
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  color: var(--color-text-muted);
+  background: var(--color-overlay);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+}
+
+.character-card__info {
+  padding: var(--space-md);
+  position: relative;
+  z-index: 1;
+}
+
+.character-card__name {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-xs);
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.character-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.character-card__species {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.character-card__location {
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.character-card__location-label {
+  color: var(--color-portal);
+  margin-right: 4px;
+}

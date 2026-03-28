@@ -1,0 +1,145 @@
+/* ===== TEMPLATE: MainLayout.css ===== */
+.main-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.main-layout__bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.main-layout__bg-stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 55% 25%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 80%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 45%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(2px 2px at 20% 90%, rgba(0,255,136,0.3) 0%, transparent 100%),
+    radial-gradient(2px 2px at 65% 10%, rgba(198,255,0,0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 70%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 45% 50%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 5% 40%, rgba(255,255,255,0.5) 0%, transparent 100%);
+}
+
+.main-layout__bg-nebula {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,255,136,0.04) 0%, transparent 70%);
+  top: -200px;
+  right: -200px;
+  animation: float 8s ease-in-out infinite;
+}
+
+.main-layout__bg-nebula-2 {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(168,85,247,0.04) 0%, transparent 70%);
+  bottom: 10%;
+  left: -100px;
+  animation: float 12s ease-in-out infinite reverse;
+}
+
+.main-layout__content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  padding-top: 64px; /* navbar height */
+}
+
+/* ===== TEMPLATE: AuthLayout.css ===== */
+.auth-layout {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-layout__bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(0,255,136,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 50%, rgba(168,85,247,0.06) 0%, transparent 60%),
+    var(--color-space);
+}
+
+.auth-layout__portal {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 2px solid rgba(0,255,136,0.15);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: portalSpin 20s linear infinite;
+  pointer-events: none;
+}
+
+.auth-layout__portal::before {
+  content: '';
+  position: absolute;
+  inset: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,255,136,0.1);
+}
+
+.auth-layout__portal::after {
+  content: '';
+  position: absolute;
+  inset: 40px;
+  border-radius: 50%;
+  border: 1px dashed rgba(198,255,0,0.08);
+}
+
+.auth-layout__card {
+  position: relative;
+  z-index: 1;
+  background: rgba(4,21,37,0.9);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-3xl);
+  width: 100%;
+  max-width: 420px;
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-card), 0 0 60px rgba(0,255,136,0.05);
+  animation: slideIn 0.5s ease;
+}
+
+.auth-layout__logo {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.auth-layout__logo-icon {
+  font-size: 3rem;
+  display: block;
+  margin: 0 auto var(--space-sm);
+  filter: drop-shadow(0 0 20px var(--color-portal));
+  animation: float 4s ease infinite;
+}
+
+.auth-layout__logo-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: var(--color-portal);
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 30px var(--color-portal);
+}

@@ -1,0 +1,105 @@
+/* ===== ATOM: Button.css ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition-mid);
+  white-space: nowrap;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.btn:hover::before { opacity: 1; }
+
+/* Variants */
+.btn--portal {
+  background: linear-gradient(135deg, #00ff88, #00cc6a);
+  color: var(--color-space);
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+}
+.btn--portal:hover {
+  box-shadow: var(--shadow-portal);
+  transform: translateY(-2px);
+}
+.btn--portal:active { transform: translateY(0); }
+
+.btn--acid {
+  background: linear-gradient(135deg, #c6ff00, #99cc00);
+  color: var(--color-space);
+  box-shadow: 0 0 15px rgba(198, 255, 0, 0.4);
+}
+.btn--acid:hover {
+  box-shadow: var(--shadow-acid);
+  transform: translateY(-2px);
+}
+
+.btn--plasma {
+  background: linear-gradient(135deg, #ff6b35, #cc4411);
+  color: white;
+  box-shadow: 0 0 15px rgba(255, 107, 53, 0.4);
+}
+.btn--plasma:hover {
+  box-shadow: var(--shadow-plasma);
+  transform: translateY(-2px);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--color-portal);
+  border: 1px solid var(--color-portal);
+}
+.btn--ghost:hover {
+  background: var(--color-portal-dim);
+  box-shadow: var(--shadow-portal);
+}
+
+.btn--cosmic {
+  background: linear-gradient(135deg, #a855f7, #7c3aed);
+  color: white;
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+}
+.btn--cosmic:hover {
+  box-shadow: var(--shadow-cosmic);
+  transform: translateY(-2px);
+}
+
+/* Sizes */
+.btn--sm {
+  padding: var(--space-xs) var(--space-md);
+  font-size: 0.65rem;
+}
+.btn--lg {
+  padding: var(--space-md) var(--space-2xl);
+  font-size: 0.85rem;
+}
+
+/* States */
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.btn--loading {
+  pointer-events: none;
+}

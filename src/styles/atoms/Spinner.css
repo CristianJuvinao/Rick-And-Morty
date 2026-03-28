@@ -1,0 +1,61 @@
+/* ===== ATOM: Spinner.css ===== */
+.spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner__ring {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-portal);
+  border-radius: 50%;
+  animation: portalSpin 0.8s linear infinite;
+}
+
+.spinner--sm .spinner__ring {
+  width: 20px;
+  height: 20px;
+  border-width: 2px;
+}
+
+.spinner--lg .spinner__ring {
+  width: 60px;
+  height: 60px;
+  border-width: 4px;
+}
+
+.spinner--center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-3xl);
+  width: 100%;
+}
+
+/* ===== ATOM: Card.css ===== */
+.card {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-card), var(--shadow-inset);
+  overflow: hidden;
+  position: relative;
+  transition: all var(--transition-mid);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,255,136,0.03) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.card:hover {
+  border-color: var(--color-border-bright);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card), 0 0 30px rgba(0, 255, 136, 0.08);
+}

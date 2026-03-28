@@ -1,0 +1,42 @@
+/* ===== ATOM: Badge.css ===== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--radius-full);
+  border: 1px solid currentColor;
+}
+
+.badge--alive {
+  color: var(--color-portal);
+  background: var(--color-portal-dim);
+  border-color: var(--color-portal);
+}
+.badge--dead {
+  color: var(--color-plasma);
+  background: var(--color-plasma-dim);
+  border-color: var(--color-plasma);
+}
+.badge--unknown {
+  color: var(--color-text-muted);
+  background: rgba(61, 107, 138, 0.2);
+  border-color: var(--color-text-muted);
+}
+
+.badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulseGlow 2s infinite;
+}
+.badge--dead .badge__dot,
+.badge--unknown .badge__dot {
+  animation: none;
+}

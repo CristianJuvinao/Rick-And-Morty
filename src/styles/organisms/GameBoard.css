@@ -1,0 +1,160 @@
+/* ===== ORGANISM: GameBoard.css ===== */
+.game-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+.game-board__header {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  width: 100%;
+  max-width: 700px;
+}
+
+.game-stat {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  text-align: center;
+  backdrop-filter: blur(12px);
+}
+
+.game-stat__label {
+  font-family: var(--font-display);
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-xs);
+}
+
+.game-stat__value {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--color-portal);
+  text-shadow: 0 0 20px var(--color-portal);
+}
+
+.game-stat__value--plasma { color: var(--color-plasma); text-shadow: 0 0 20px var(--color-plasma); }
+.game-stat__value--acid { color: var(--color-acid); text-shadow: 0 0 20px var(--color-acid); }
+
+.game-board__grid {
+  display: grid;
+  gap: var(--space-sm);
+  width: 100%;
+  max-width: 700px;
+}
+
+.game-board__grid--4x4 { grid-template-columns: repeat(4, 1fr); }
+.game-board__grid--5x4 { grid-template-columns: repeat(5, 1fr); }
+.game-board__grid--6x4 { grid-template-columns: repeat(6, 1fr); }
+
+.game-board__controls {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.game-board__difficulty {
+  display: flex;
+  gap: var(--space-xs);
+  background: var(--color-space-mid);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 4px;
+}
+
+.difficulty-btn {
+  padding: 6px 16px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.difficulty-btn.active {
+  background: var(--color-portal);
+  color: var(--color-space);
+}
+
+/* Win modal overlay */
+.game-win {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 11, 24, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  animation: fadeIn 0.3s ease;
+  backdrop-filter: blur(8px);
+}
+
+.game-win__card {
+  background: var(--color-space-mid);
+  border: 1px solid var(--color-portal);
+  border-radius: var(--radius-xl);
+  padding: var(--space-3xl);
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: var(--shadow-portal);
+  animation: slideIn 0.5s var(--transition-spring);
+}
+
+.game-win__emoji {
+  font-size: 4rem;
+  margin-bottom: var(--space-md);
+  display: block;
+  animation: float 2s ease infinite;
+}
+
+.game-win__title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--color-portal);
+  text-shadow: var(--shadow-portal);
+  margin-bottom: var(--space-sm);
+}
+
+.game-win__stats {
+  display: flex;
+  gap: var(--space-lg);
+  justify-content: center;
+  margin: var(--space-xl) 0;
+}
+
+.game-win__stat {
+  text-align: center;
+}
+
+.game-win__stat-value {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--color-acid);
+  display: block;
+}
+
+.game-win__stat-label {
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  font-family: var(--font-display);
+  letter-spacing: 0.08em;
+}

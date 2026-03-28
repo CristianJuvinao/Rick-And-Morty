@@ -1,0 +1,185 @@
+/* ===== MOLECULE: SearchBar.css ===== */
+.search-bar {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+  background: var(--color-space-mid);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: var(--space-xs) var(--space-md);
+  transition: all var(--transition-mid);
+  width: 100%;
+  max-width: 500px;
+}
+
+.search-bar:focus-within {
+  border-color: var(--color-portal);
+  box-shadow: 0 0 0 3px var(--color-portal-dim);
+}
+
+.search-bar__icon {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  flex-shrink: 0;
+  transition: color var(--transition-fast);
+}
+
+.search-bar:focus-within .search-bar__icon {
+  color: var(--color-portal);
+}
+
+.search-bar__input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 400;
+  padding: var(--space-xs) 0;
+}
+
+.search-bar__input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.search-bar__clear {
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  transition: all var(--transition-fast);
+  line-height: 1;
+}
+
+.search-bar__clear:hover {
+  color: var(--color-plasma);
+  background: var(--color-plasma-dim);
+}
+
+/* Filter chips */
+.filter-chips {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+.filter-chip {
+  padding: 4px 14px;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.filter-chip:hover {
+  border-color: var(--color-portal);
+  color: var(--color-portal);
+  background: var(--color-portal-dim);
+}
+
+.filter-chip.active {
+  border-color: var(--color-portal);
+  color: var(--color-space);
+  background: var(--color-portal);
+}
+
+/* ===== MOLECULE: GameCard.css ===== */
+.game-card {
+  aspect-ratio: 1;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  position: relative;
+  perspective: 600px;
+  user-select: none;
+}
+
+.game-card__inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.game-card.flipped .game-card__inner {
+  transform: rotateY(180deg);
+}
+
+.game-card__face {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  backface-visibility: hidden;
+  overflow: hidden;
+  border: 2px solid var(--color-border);
+  transition: border-color var(--transition-fast);
+}
+
+.game-card.matched .game-card__face {
+  border-color: var(--color-portal);
+  box-shadow: var(--shadow-portal);
+}
+
+.game-card__back {
+  background: linear-gradient(135deg, var(--color-space-mid), var(--color-nebula));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+
+.game-card__back-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(0,255,136,0.05) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(198,255,0,0.05) 0%, transparent 50%);
+}
+
+.game-card__back-icon {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 0 10px var(--color-portal));
+}
+
+.game-card__front {
+  transform: rotateY(180deg);
+  background: var(--color-space-mid);
+}
+
+.game-card__front img {
+  width: 100%;
+  height: 70%;
+  object-fit: cover;
+}
+
+.game-card__front-info {
+  padding: var(--space-xs) var(--space-sm);
+  text-align: center;
+}
+
+.game-card__front-name {
+  font-family: var(--font-display);
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.game-card:not(.matched):not(.flipped):hover .game-card__face--back {
+  border-color: var(--color-acid);
+  box-shadow: var(--shadow-acid);
+}
